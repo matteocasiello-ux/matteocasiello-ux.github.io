@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Countdown - Every second matters</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">countdown<span>.</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">I miei eventi</a>
+        </nav>
+
+        <button class="nav-button" onclick="openModal()">
+            + Nuovo countdown
+        </button>
+    </header>
+
+    <main id="home">
+
+        <section class="hero">
+            <div class="hero-badge">
+                ✦ YOUR TIME STARTS NOW
+            </div>
+
+            <h1>
+                Every second<br>
+                <span>brings you closer.</span>
+            </h1>
+
+            <p>
+                I momenti più belli meritano di essere aspettati.
+                Crea il tuo countdown e inizia ad aspettare.
+            </p>
+
+            <button class="main-button" onclick="openModal()">
+                Crea il tuo countdown ↗
+            </button>
+        </section>
+
+        <section class="events-section" id="events">
+
+            <div class="section-header">
+                <div>
+                    <span class="section-label">YOUR COLLECTION</span>
+                    <h2>I tuoi countdown</h2>
+                </div>
+
+                <span class="event-count" id="eventCount">
+                    0 EVENTI
+                </span>
+            </div>
+
+            <div class="events-grid" id="eventsGrid">
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">◷</div>
+                    <h3>Ancora nessun countdown</h3>
+                    <p>Il tuo prossimo momento speciale inizia qui.</p>
+                    <button onclick="openModal()">
+                        + Crea il primo
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODALE CREAZIONE EVENTO -->
+
+    <div class="modal-overlay" id="modal">
+
+        <div class="modal">
+
+            <button class="close-button" onclick="closeModal()">
+                ×
+            </button>
+
+            <span class="section-label">NEW COUNTDOWN</span>
+
+            <h2>Crea un evento</h2>
+
+            <form id="countdownForm">
+
+                <label for="eventName">Nome evento</label>
+                <input
+                    type="text"
+                    id="eventName"
+                    placeholder="Es. Il mio compleanno"
+                    required
+                    maxlength="40"
+                >
+
+                <label for="eventDate">Data e ora</label>
+                <input
+                    type="datetime-local"
+                    id="eventDate"
+                    required
+                >
+
+                <label for="eventEmoji">Scegli un'emoji</label>
+                <select id="eventEmoji">
+                    <option value="🎂">🎂 Compleanno</option>
+                    <option value="🏖️">🏖️ Vacanze</option>
+                    <option value="❤️">❤️ Anniversario</option>
+                    <option value="🎮">🎮 Videogame</option>
+                    <option value="🎄">🎄 Natale</option>
+                    <option value="🎉">🎉 Altro evento</option>
+                </select>
+
+                <button type="submit" class="main-button submit-button">
+                    Crea countdown ↗
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <a href="#" class="logo">countdown<span>.</span></a>
+        <p>Made for moments that matter. © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
